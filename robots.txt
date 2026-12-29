@@ -1,4 +1,5 @@
+
 User-agent: *
 Allow: /
 
-Sitemap: https://www.twoja-domena.pl/sitemap.xml
+Sitemap: https://ebook-landing-page-vercel.vercel.app/sitemap.xml
