@@ -68,6 +68,22 @@ html.lenis, html.lenis body { height: auto; }
 
 ::selection { background: #7CF5A6; color: #06110B; }
 
+:where(a, button, [role="button"], [role="slider"], [tabindex]):focus-visible {
+  outline: 2px solid #7CF5A6;
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track, .pulse-dot { animation: none; }
+  html { scroll-behavior: auto; }
+  .marquee-track, .pulse-dot, .bento-card::before {
+    animation: none;
+    transition: none;
+  }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

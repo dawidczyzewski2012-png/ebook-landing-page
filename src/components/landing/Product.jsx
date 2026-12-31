@@ -26,7 +26,7 @@ export const Product = () => (
               height="768"
               loading="lazy"
               decoding="async"
-              className="block aspect-[16/9] h-auto w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.03]"
+              className="block aspect-[16/9] h-auto w-full object-cover transition-transform [transition-duration:1400ms] ease-out group-hover:scale-[1.03]"
             />
             <div className="pointer-events-none absolute inset-0 rounded-[28px] ring-1 ring-inset ring-white/10" />
           </figure>

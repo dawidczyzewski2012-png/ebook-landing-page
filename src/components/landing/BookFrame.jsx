@@ -1,7 +1,11 @@
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useState } from "react";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { COVER_URL } from "@/lib/content";
+import { LogoMark } from "./Logo";
 
 export const BookFrame = () => {
+  const [imageFailed, setImageFailed] = useState(false);
+  const reducedMotion = useReducedMotion();
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const rx = useSpring(useTransform(my, [-0.5, 0.5], [9, -9]), { stiffness: 120, damping: 18 });
@@ -10,6 +14,7 @@ export const BookFrame = () => {
   const gy = useTransform(my, [-0.5, 0.5], ["15%", "85%"]);
 
   const onMove = (e) => {
+    if (reducedMotion) return;
     const r = e.currentTarget.getBoundingClientRect();
     mx.set((e.clientX - r.left) / r.width - 0.5);
     my.set((e.clientY - r.top) / r.height - 0.5);
@@ -26,19 +31,27 @@ export const BookFrame = () => {
         style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
         initial={{ opacity: 0, y: 60, rotateZ: -4 }}
         animate={{ opacity: 1, y: 0, rotateZ: 0 }}
-        transition={{ duration: 1.3, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        transition={reducedMotion ? { duration: 0 } : { duration: 1.3, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className="relative aspect-[620/768] w-full overflow-hidden rounded-[28px] border border-mint/20 bg-[#0B1A13] shadow-[0_60px_120px_-40px_rgba(124,245,166,0.45)]"
       >
-        <img
-          src={COVER_URL}
-          alt="Okładka e-booka „Zanim wydasz pierwszą złotówkę” – praktyczny poradnik oszczędzania dla nastolatków"
-          width="1344"
-          height="768"
-          fetchpriority="high"
-          decoding="async"
-          className="absolute top-0 h-full max-w-none"
-          style={{ width: "216.8%", left: "-9.7%" }}
-        />
+        {imageFailed ? (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-gradient-to-br from-[#12251A] to-[#09110D] px-8 text-center" role="img" aria-label="Okładka e-booka Zanim wydasz pierwszą złotówkę">
+            <LogoMark className="h-20 w-20" />
+            <p className="font-display text-2xl font-bold leading-tight text-white">Zanim wydasz pierwszą złotówkę</p>
+          </div>
+        ) : (
+          <img
+            src={COVER_URL}
+            alt="Okładka e-booka „Zanim wydasz pierwszą złotówkę” – praktyczny poradnik oszczędzania dla nastolatków"
+            width="1344"
+            height="768"
+            fetchPriority="high"
+            decoding="async"
+            onError={() => setImageFailed(true)}
+            className="absolute top-0 h-full max-w-none"
+            style={{ width: "216.8%", left: "-9.7%" }}
+          />
+        )}
         <motion.div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 mix-blend-soft-light"

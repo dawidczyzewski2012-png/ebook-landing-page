@@ -14,7 +14,7 @@ export const Faq = () => (
           {FAQ.map((f) => (
             <AccordionItem key={f.key} value={f.key} data-testid={`faq-item-${f.key}`} className="border-white/10">
               <AccordionTrigger className="py-6 text-left font-display text-lg font-semibold text-white hover:no-underline hover:text-mint">
-                <h3>{f.q}</h3>
+                {f.q}
               </AccordionTrigger>
               <AccordionContent className="pb-6 text-base leading-relaxed text-zinc-400">{f.a}</AccordionContent>
             </AccordionItem>
